@@ -1,0 +1,54 @@
+# START WEBHOOK TO GENERATE PUBLIC URL TO REDIRECT CONFIG SERVER MONITOR URL
+hookdeck listen 8071 --path /monitor
+
+
+# BUILD IMAGE USING BUILD PACK
+mvn spring-boot:build-image
+
+# BUILD IMAGE USING GOOGLE JIB
+mvn compile jib:dockerBuild
+
+# Build docker command
+docker build . -t manish2388/accounts:s1
+
+
+# Inspect docker images
+docker inspect image 62d15c269f78
+
+
+# Start docker images
+docker run -p 8080:8080 manish2388/accounts:s1
+docker run -p 8090:8090 manish2388/loans:s1
+docker run -p 9000:9000 manish2388/loans:s1
+
+
+# Docker compose
+docker compose up -d      /* TO start/up docker container */
+docker compose down		  /* TO down docker container */ 
+
+
+
+
+
+
+
+
+
+
+#PULL MYSQL IMAGE
+docker pull mysql:8.0
+
+
+
+
+
+
+
+#RUN MYSQL CONTINER
+docker run -d --name mysql -e MYSQL_ROOT_PASSWORD=password -e MYSQL_DATABASE=microservice -e MYSQL_USER=root -e MYSQL_PASSWORD=root -p 3309:3309 mysql:8.0
+
+
+3. docker run -it --link mysql:mysql --rm mysql:8.0 sh -c "exec mysql -h"$MYSQL_PORT_3309_TCP_ADDR" -P"$MYSQL_PORT_3309_TCP_PORT" -uroot -p"$MYSQL_ENV_MYSQL_ROOT_PASSWORD" -e 'show databases'"
+
+
+docker run --hostname=0befda612a13 --env=MYSQL_PASSWORD=root --env=MYSQL_ROOT_PASSWORD=password --env=MYSQL_DATABASE=microservice --env=MYSQL_USER=root --env=PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin --env=GOSU_VERSION=1.19 --env=MYSQL_MAJOR=8.0 --env=MYSQL_VERSION=8.0.44-1.el9 --env=MYSQL_SHELL_VERSION=8.0.44-1.el9 --volume=/var/lib/mysql --network=bridge --workdir=/ -p 3309:3309 --restart=no --runtime=runc -d mysql:8.0

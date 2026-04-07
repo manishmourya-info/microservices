@@ -1,0 +1,7 @@
+https://github.com/GoogleContainerTools/jib/blob/master/jib-maven-plugin/README.md
+
+accounts : http://localhost:8080/swagger-ui/index.html#/
+
+
+https://github.com/eazybytes/microservices/tree/4.0.0
+
