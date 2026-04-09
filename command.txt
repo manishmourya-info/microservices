@@ -1,6 +1,11 @@
 # START WEBHOOK TO GENERATE PUBLIC URL TO REDIRECT CONFIG SERVER MONITOR URL
 hookdeck listen 8071 --path /monitor
 
+# START RADIS CONTAINER
+docker run -d --name redis-container -p 6379:6379 redis
+
+# APACHE  BEANCHMARK benchmark load testing 
+https://www.apachelounge.com/doD:\httpd\Apache24\bin>ab -n 100 -c 10 -v 3 http://localhost:8072/eazybank/cards/api/contact-info
 
 # BUILD IMAGE USING BUILD PACK
 mvn spring-boot:build-image
