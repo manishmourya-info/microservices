@@ -4,8 +4,8 @@ hookdeck listen 8071 --path /monitor
 # START RADIS CONTAINER
 docker run -d --name redis-container -p 6379:6379 redis
 
-# APACHE  BEANCHMARK benchmark load testing 
-https://www.apachelounge.com/doD:\httpd\Apache24\bin>ab -n 100 -c 10 -v 3 http://localhost:8072/eazybank/cards/api/contact-info
+# APACHE  BEANCHMARK benchmark load testing https://www.apachelounge.com/do
+D:\httpd\Apache24\bin>ab -n 100 -c 10 -v 3 http://localhost:8072/eazybank/cards/api/contact-info
 
 # BUILD IMAGE USING BUILD PACK
 mvn spring-boot:build-image
