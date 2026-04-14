@@ -1,0 +1,65 @@
+#GET AVAILABLE CONTEXT
+kubectl config get-contexts
+
+#SWITCH AVAILABLE CONTEXT
+kubectl config use-context docker-desktop
+
+
+kubectl config current-context
+
+
+kubectl get nodes
+
+
+kubectl get deployments
+
+
+kubectl get services
+
+
+kubectl get replicaset
+
+
+kubectl apply -f .\7_cards.yml
+
+###########HELM###################
+
+winget install Helm.Helm
+
+
+helm version
+
+
+
+###################DASHBOARD##################
+
+
+🚀 Install Kubernetes Dashboard (official YAML)
+kubectl apply -f https://raw.githubusercontent.com/kubernetes/dashboard/v2.7.0/aio/deploy/recommended.yaml
+
+
+
+🔐 Create admin user (to log in)
+
+1. Create service account
+kubectl create serviceaccount dashboard-admin -n kubernetes-dashboard
+
+
+2. Give admin rights
+kubectl create clusterrolebinding dashboard-admin --clusterrole=cluster-admin --serviceaccount=kubernetes-dashboard:dashboard-admin
+
+
+3. Get login token
+kubectl -n kubernetes-dashboard create token dashboard-admin
+
+
+🌐 Access the Dashboard
+
+Option A (simplest) — Port forward
+kubectl -n kubernetes-dashboard port-forward svc/kubernetes-dashboard 8443:443
+
+
+Then open:
+	https://localhost:8443
+	
+⚠️ Browser will warn about certificate → proceed anyway
