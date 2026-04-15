@@ -22,6 +22,20 @@ kubectl get replicaset
 
 kubectl apply -f .\7_cards.yml
 
+
+kubectl logs eurekaserver-deployment-785cd5f8cd-hcjfs
+
+
+kubectl get deployments
+kubectl delete deployments --all
+
+
+#Full cleanup
+kubectl delete deployments,services,ingress --all --all-namespaces
+
+
+kubectl delete deployments,services,ingress,configmaps,secrets,pvc --all --all-namespaces
+
 ###########HELM###################
 
 winget install Helm.Helm
@@ -29,7 +43,13 @@ winget install Helm.Helm
 
 helm version
 
+helm install keycloak keycloak
 
+helm dependency build
+
+helm dependency update
+
+helm uninstall loki
 
 ###################DASHBOARD##################
 
